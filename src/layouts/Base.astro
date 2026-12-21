@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props { title?: string; description?: string; print?: boolean }
+const { title, description = profile.intro, print = false } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const pageTitle = title ? `${title} | ${profile.name} 포트폴리오` : `${profile.name} | 데이터 엔지니어 포트폴리오`;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {print && <meta name="robots" content="noindex" />}
+  </head>
+  <body class={print ? 'is-print' : ''}>
+    {!print && (
+      <header class="topbar">
+        <div class="wrap">
+          <a class="brand" href={base}>{profile.nameEn}</a>
+          <nav class="topnav">
+            <a class="hide-sm" href={`${base}#projects`}>Projects</a>
+            <a class="hide-sm" href={`${base}#skills`}>Skills</a>
+            <a class="hide-sm" href={`${base}#growth`}>Growth</a>
+            <a class="btn primary" href={`${base}portfolio.pdf`} download="차현지_데이터엔지니어_포트폴리오.pdf">PDF 다운로드</a>
+          </nav>
+        </div>
+      </header>
+    )}
+    <main>
+      <slot />
+    </main>
+    {!print && (
+      <footer class="site">
+        <div class="wrap">
+          © {new Date().getFullYear()} {profile.name} · <a href={`mailto:${profile.email}`}>{profile.email}</a> · Astro로 만들고 GitHub Actions로 웹과 PDF를 함께 배포합니다.
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

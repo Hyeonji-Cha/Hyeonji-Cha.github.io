@@ -1,0 +1,24 @@
+---
+import { timeline, certificates, mlops } from '../data/profile';
+interface Props { withMlops?: boolean }
+const { withMlops = true } = Astro.props;
+---
+<ul class="timeline">
+  {timeline.map((t) => (
+    <li><div class="when">{t.when}</div><div><div class="what">{t.what}</div><div class="detail">{t.detail}</div></div></li>
+  ))}
+</ul>
+<div class="two-col" style="margin-top:28px">
+  <div class="list-box keep">
+    <h3>자격증</h3>
+    <ul>{certificates.map((c) => <li>{c.name} · {c.when}</li>)}</ul>
+  </div>
+  {withMlops && (
+    <div class="list-box keep">
+      <h3>데이터 엔지니어링 → MLOps</h3>
+      <ul>{mlops.done.map((x) => <li>{x}</li>)}</ul>
+      <h3 style="margin-top:14px">다음에 해볼 것</h3>
+      <ul>{mlops.next.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  )}
+</div>

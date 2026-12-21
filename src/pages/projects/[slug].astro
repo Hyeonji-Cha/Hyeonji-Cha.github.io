@@ -1,0 +1,19 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectBody from '../../components/ProjectBody.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Base title={project.data.title} description={project.data.summary}>
+  <div class="wrap">
+    <p class="no-print" style="margin:24px 0 0;font-size:14px"><a href={`${base}#projects`}>← 전체 프로젝트</a></p>
+    <ProjectBody project={project} />
+  </div>
+</Base>

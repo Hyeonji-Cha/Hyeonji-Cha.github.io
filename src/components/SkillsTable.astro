@@ -1,0 +1,9 @@
+---
+import { skills } from '../data/profile';
+---
+<table class="table">
+  <thead><tr><th>분야</th><th>기술</th><th>어디서 무엇에 썼나</th></tr></thead>
+  <tbody>
+    {skills.map((s) => <tr><td>{s.group}</td><td>{s.items}</td><td>{s.where}</td></tr>)}
+  </tbody>
+</table>

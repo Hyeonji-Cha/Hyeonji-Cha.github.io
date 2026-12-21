@@ -1,0 +1,38 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import RebomFlow from './RebomFlow.astro';
+import ClothesQueryFlow from './ClothesQueryFlow.astro';
+interface Props { project: CollectionEntry<'projects'>; headingTag?: 'h1' | 'h2' }
+const { project, headingTag = 'h1' } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const H = headingTag;
+---
+<div class="detail-head">
+  <div class="kind">{d.kind}</div>
+  <H class="title-h">{d.title}{d.award && <span class="award">{d.award}</span>}</H>
+  <div class="sub">{d.subtitle}</div>
+  <dl class="facts">
+    <div><dt>기간</dt><dd>{d.period}</dd></div>
+    {d.team && <div><dt>팀</dt><dd>{d.team}</dd></div>}
+    {d.role && <div><dt>내 담당</dt><dd>{d.role}</dd></div>}
+  </dl>
+  <div class="chips">{d.stack.map((s) => <span class="chip">{s}</span>)}</div>
+  {d.links.length > 0 && (
+    <div class="detail-links">
+      {d.links.map((l) => <a class="btn" href={l.href}>{l.label}<span class="print-url"> ({l.href.replace(/^https?:\/\//, '')})</span></a>)}
+    </div>
+  )}
+  {d.metrics.length > 0 && (
+    <div class="metrics">
+      {d.metrics.map((m) => (
+        <div class="metric"><div class="v">{m.value}</div><div class="l">{m.label}</div>{m.note && <div class="n">{m.note}</div>}</div>
+      ))}
+    </div>
+  )}
+</div>
+{d.diagram === 'rebom' && <RebomFlow />}
+{d.diagram === 'clothes-query' && <ClothesQueryFlow />}
+<article class="prose">
+  <Content />
+</article>

@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; compact?: boolean; href?: string }
+const { project, compact = false, href } = Astro.props;
+const d = project.data;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['pcard', { featured: d.featured }]} href={href}>
+  <div class="kind">{d.kind}</div>
+  <h3>{d.title}{d.award && <span class="award">{d.award}</span>}</h3>
+  <div class="sub">{d.subtitle}</div>
+  <p class="sum">{d.summary}</p>
+  {!compact && d.metrics.length > 0 && (
+    <div class="mini-metrics">
+      {d.metrics.map((m) => <span><b>{m.value}</b>{m.label}</span>)}
+    </div>
+  )}
+  <div class="meta">
+    <span><b>기간</b> {d.period}</span>
+    {d.team && <span><b>팀</b> {d.team}</span>}
+    {d.role && <span><b>담당</b> {d.role}</span>}
+  </div>
+  {d.tags.length > 0 && <div class="chips">{d.tags.map((t) => <span class="chip tag">{t}</span>)}</div>}
+  {href && <div class="more">자세히 보기 →</div>}
+</Tag>

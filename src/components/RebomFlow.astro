@@ -1,0 +1,57 @@
+---
+// Re:봄 데이터 흐름. 주황 = 내 담당, 회색 = 팀원 담당.
+const stages = [
+  { x: 20, t1: '공공데이터 API', t2: '구조동물 공고', mine: false, src: true },
+  { x: 152, t1: '① 수집', t2: '매일 03:00 증분', mine: true },
+  { x: 284, t1: '② Bronze', t2: '원본 · 사진 보존', mine: true },
+  { x: 416, t1: '③ Silver', t2: '정제 · 1공고 1행', mine: false },
+  { x: 548, t1: '④ Gold', t2: '태그 · 임베딩 · 버전', mine: true },
+  { x: 680, t1: '⑤ RDS', t2: 'PostgreSQL · pgvector', mine: false },
+  { x: 812, t1: '⑥ 서비스', t2: '검색 · 챗봇', mine: false },
+];
+const W = 118, H = 62, Y = 64;
+---
+<figure class="figure">
+  <div class="legend"><span><i class="m"></i>내 담당</span><span><i class="t"></i>팀원 담당</span></div>
+  <svg viewBox="0 0 950 260" role="img" aria-label="Re:봄 데이터 흐름: 공공데이터 API에서 수집, Bronze, Silver, Gold, RDS를 거쳐 검색과 챗봇으로 이어지며, 수집과 Bronze, Gold 버전 관리, 데이터 계약, 운영 모니터링이 본인 담당">
+    <defs>
+      <marker id="rb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8b939c" />
+      </marker>
+    </defs>
+
+    <!-- 데이터 계약 (수집 → Silver) -->
+    <path d="M211,52 L211,30 L475,30 L475,52" fill="none" stroke="#d9682b" stroke-width="1.6" stroke-dasharray="5 4" />
+    <text x="343" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#d9682b">데이터 계약 (data_contract.md)</text>
+
+    {stages.map((s, i) => (
+      <g>
+        <rect x={s.x} y={Y} width={W} height={H} rx="9"
+          fill={s.mine ? '#fbeee5' : s.src ? '#ffffff' : '#f6f7f8'}
+          stroke={s.mine ? '#d9682b' : '#c9cfd6'} stroke-width={s.mine ? 1.8 : 1.2}
+          stroke-dasharray={s.src ? '4 3' : undefined} />
+        <text x={s.x + W / 2} y={Y + 26} text-anchor="middle" font-size="14.5" font-weight="800" fill="#16191d">{s.t1}</text>
+        <text x={s.x + W / 2} y={Y + 46} text-anchor="middle" font-size="11.5" fill="#5b6470">{s.t2}</text>
+        {i < stages.length - 1 && (
+          <line x1={s.x + W + 2} y1={Y + H / 2} x2={stages[i + 1].x - 3} y2={Y + H / 2} stroke="#8b939c" stroke-width="1.4" marker-end="url(#rb-arrow)" />
+        )}
+      </g>
+    ))}
+
+    <!-- 내 담당 설명 -->
+    <text x="211" y="150" text-anchor="middle" font-size="12" fill="#d9682b" font-weight="700">SHA-256 변경 감지</text>
+    <text x="211" y="166" text-anchor="middle" font-size="12" fill="#d9682b">총건수 대조 · 종료 판정</text>
+    <text x="343" y="150" text-anchor="middle" font-size="12" fill="#d9682b" font-weight="700">실행별 manifest</text>
+    <text x="343" y="166" text-anchor="middle" font-size="12" fill="#d9682b">실명 저장 전 제거</text>
+    <text x="607" y="150" text-anchor="middle" font-size="12" fill="#d9682b" font-weight="700">버전 레지스트리</text>
+    <text x="607" y="166" text-anchor="middle" font-size="12" fill="#d9682b">config_hash · 비용 기록</text>
+
+    <!-- 오케스트레이션 · 모니터링 -->
+    <rect x="152" y="196" width="514" height="44" rx="9" fill="#f6f7f8" stroke="#c9cfd6" stroke-width="1.2" />
+    <text x="409" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#16191d">Airflow on AWS EKS — 수집 · 정제 · 태깅 · 임베딩 DAG</text>
+    <rect x="680" y="196" width="250" height="44" rx="9" fill="#fbeee5" stroke="#d9682b" stroke-width="1.8" />
+    <text x="805" y="223" text-anchor="middle" font-size="13" font-weight="800" fill="#16191d">Slack 하루 요약 · 평일 09:20</text>
+    <line x1="666" y1="218" x2="677" y2="218" stroke="#8b939c" stroke-width="1.4" marker-end="url(#rb-arrow)" />
+  </svg>
+  <figcaption>공공 API에서 서비스까지의 흐름. 주황색이 직접 설계·구현한 영역입니다.</figcaption>
+</figure>
