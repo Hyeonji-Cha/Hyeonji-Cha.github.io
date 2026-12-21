@@ -1,5 +1,5 @@
 ---
-import { profile, headlineMetrics } from '../data/profile';
+import { profile, headlineMetrics, about } from '../data/profile';
 const strip = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <section class="hero">
@@ -7,8 +7,7 @@ const strip = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <div class="name">{profile.nameEn} · {profile.name}</div>
     <div class="role">{profile.role.toUpperCase()}</div>
     <h1>{profile.headline}</h1>
-    <p class="intro">{profile.tagline} {profile.intro}</p>
-    <div class="chips">{profile.keyStack.map((s) => <span class="chip">{s}</span>)}</div>
+    <div class="about">{about.map((p) => <p>{p}</p>)}</div>
     <div class="contacts">
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
       <a href={profile.github}>{strip(profile.github)}</a>

@@ -12,6 +12,7 @@ const H = headingTag;
   <div class="kind">{d.kind}</div>
   <H class="title-h">{d.title}{d.award && <span class="award">{d.award}</span>}</H>
   <div class="sub">{d.subtitle}</div>
+  {d.shows && <p class="shows-detail"><span>이 프로젝트가 보여주는 것</span>{d.shows}</p>}
   <dl class="facts">
     <div><dt>기간</dt><dd>{d.period}</dd></div>
     {d.team && <div><dt>팀</dt><dd>{d.team}</dd></div>}

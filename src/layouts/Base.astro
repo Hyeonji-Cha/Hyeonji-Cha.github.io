@@ -26,8 +26,9 @@ const pageTitle = title ? `${title} | ${profile.name} 포트폴리오` : `${prof
         <div class="wrap">
           <a class="brand" href={base}>{profile.nameEn}</a>
           <nav class="topnav">
+            <a class="hide-sm" href={`${base}#who`}>About</a>
+            <a class="hide-sm" href={`${base}#skills`}>Capabilities</a>
             <a class="hide-sm" href={`${base}#projects`}>Projects</a>
-            <a class="hide-sm" href={`${base}#skills`}>Skills</a>
             <a class="hide-sm" href={`${base}#growth`}>Growth</a>
             <a class="btn primary" href={`${base}portfolio.pdf`} download="차현지_데이터엔지니어_포트폴리오.pdf">PDF 다운로드</a>
           </nav>

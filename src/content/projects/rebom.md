@@ -8,6 +8,7 @@ award: 최우수상
 period: 2026.10.28 – 2026.12.16 (7주)
 team: 6명
 role: 공공 API 수집 · Gold 설계 · 운영 모니터링
+shows: 원천 신호를 의심하고, 수집부터 운영까지 매일 돌아가는 파이프라인을 끝까지 책임질 수 있습니다.
 summary: 전국 보호소 공고를 매일 증분 수집해 문장 · 사진 · 조건으로 찾는 검색과 챗봇에 공급하는 파이프라인. 저는 수집과 변경 감지, Gold 버전 관리, 운영 모니터링을 맡았습니다.
 stack: [Python, Airflow, AWS EKS, S3, RDS PostgreSQL (pgvector), Terraform, Gemini Embedding, OpenRouter, Slack]
 tags: [증분 수집, 변경 감지, 데이터 계약, 모델 결과 버전 관리, 운영 모니터링]

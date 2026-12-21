@@ -14,6 +14,7 @@ const projects = defineCollection({
     period: z.coerce.string(),
     team: z.string().optional(),
     role: z.string().optional(),
+    shows: z.string().optional(),
     summary: z.string(),
     stack: z.array(z.string()),
     tags: z.array(z.string()).default([]),

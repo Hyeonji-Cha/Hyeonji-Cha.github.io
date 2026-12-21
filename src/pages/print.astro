@@ -3,10 +3,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Principles from '../components/Principles.astro';
+import Traits from '../components/Traits.astro';
+import CompetencyMap from '../components/CompetencyMap.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectBody from '../components/ProjectBody.astro';
-import SkillsTable from '../components/SkillsTable.astro';
 import Growth from '../components/Growth.astro';
 import { profile } from '../data/profile';
 
@@ -20,9 +20,17 @@ const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
     <!-- 1쪽: 요약 -->
     <Hero />
     <section>
-      <h2 class="section-title">일하는 방식</h2>
-      <Principles showEvidence={false} />
+      <h2 class="section-title">이런 엔지니어입니다</h2>
+      <Traits links={false} />
     </section>
+
+    <!-- 2쪽: 역량 지도 -->
+    <div class="page-break">
+      <section>
+        <h2 class="section-title">데이터 엔지니어로서 할 수 있는 것</h2>
+        <CompetencyMap />
+      </section>
+    </div>
 
     <!-- 대표 프로젝트: 각각 새 쪽에서 시작 -->
     {featured.map((p) => (
@@ -34,10 +42,6 @@ const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
       <section>
         <h2 class="section-title">이전 과정 프로젝트</h2>
         <div class="pgrid-small">{others.map((p) => <ProjectCard project={p} compact />)}</div>
-      </section>
-      <section>
-        <h2 class="section-title">기술</h2>
-        <SkillsTable />
       </section>
       <section>
         <h2 class="section-title">성장 과정</h2>

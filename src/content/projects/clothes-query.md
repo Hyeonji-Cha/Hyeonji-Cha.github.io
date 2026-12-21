@@ -7,6 +7,7 @@ kind: SK planet AI 데이터 엔지니어 과정 3차 프로젝트
 period: '2026.10'
 team: 6명
 role: 공통 데이터 계약 · Silver 검사 · 비즈니스 분석 Gold
+shows: 여러 사람이 같은 데이터를 같은 뜻으로 쓰도록 기준을 세우고, 틀린 숫자가 집계로 넘어가는 것을 막을 수 있습니다.
 summary: 시뮬레이터가 만든 거래 · 클릭 · 리뷰를 CDC와 Kafka로 수집해, 같은 원본을 비즈니스 분석과 파이프라인 관제가 함께 쓰는 플랫폼. 저는 두 갈래가 공유하는 데이터 계약과 Silver 검사, 분석용 Gold를 맡았습니다.
 stack: [Python, Spark 4, Kafka, Debezium CDC, Iceberg, Athena, Airflow, AWS EKS, S3, Streamlit]
 tags: [CDC, 데이터 계약, 데이터 정합성, 증분 배치, 백필]

@@ -22,31 +22,96 @@ export const headlineMetrics = [
   { value: '76.7%', label: '놓칠 뻔한 사진 변경 포착', note: '수정일이 그대로인 사진 추가 267/348칸' },
 ];
 
-/** 일하는 방식 3가지 — 각 항목은 프로젝트 증거와 연결됩니다 */
-export const principles = [
+/** 나는 어떤 사람인가 — 첫 화면 아래에 1인칭으로 */
+export const about = [
+  '경영정보학을 전공하며 데이터를 "쓰는 쪽"에서 출발했고, 클라우드 과정에서 인프라를 익힌 뒤 지금은 그 사이를 잇는 파이프라인을 만듭니다.',
+  '프로젝트를 할 때마다 가장 먼저 묻는 것은 "이 숫자를 믿어도 되는가"입니다. 원천이 주는 신호, 팀원이 넘겨준 필드, 모델이 만든 결과까지 확인할 수 있는 형태로 남기는 일을 좋아합니다.',
+];
+
+/** 이런 엔지니어입니다 — 성향 3가지, 각각 실제 장면과 근거 */
+export const traits = [
   {
-    title: '신호를 그대로 믿지 않고 내용으로 확인합니다',
-    body: '공공 API의 수정일 대신 공고·사진의 SHA-256 해시를 비교해, 불필요한 재처리 40.5%를 덜어내고 놓친 변경을 잡았습니다.',
-    evidence: [
+    title: '신호를 그대로 믿지 않습니다',
+    story:
+      '교육 전 개인 프로젝트에서 퍼널 전환율이 80~90%로 나오자 "좋은 결과"가 아니라 이상치로 보고 데이터 생성 로직을 고쳤습니다. Re:봄에서는 공공 API의 수정일 대신 공고와 사진의 내용 해시를 비교했습니다.',
+    proof: { value: '76.7%', label: '수정일로는 놓쳤을 사진 변경을 포착' },
+    links: [
       { label: 'Re:봄 증분 수집', href: 'projects/rebom/#contribution-1' },
-      { label: '교육 전 퍼널 이상치', href: '#growth' },
     ],
   },
   {
-    title: '만들기 전에 데이터 계약부터 합의합니다',
-    body: '수집과 정제가 같은 필드를 같은 뜻으로 읽도록 계약 문서를 먼저 쓰고, 리뷰와 팀원 회신으로 기준을 확정했습니다.',
-    evidence: [
+    title: '숫자의 기준부터 맞춥니다',
+    story:
+      '코드를 쓰기 전에 수집과 정제가 같은 필드를 같은 뜻으로 읽도록 데이터 계약을 먼저 썼습니다. Pandok에서는 게임 개발자의 "좋은 선택"이라는 말을 킬 수와 생존 시간으로 함께 정의했습니다.',
+    proof: { value: '1인', label: '실제 Steam 게임 개발자와 직접 지표 협의' },
+    links: [
       { label: 'Re:봄 데이터 계약', href: 'projects/rebom/#contribution-2' },
-      { label: '옷쿼리 결제 지문', href: 'projects/clothes-query/#contribution-1' },
+      { label: 'Pandok', href: 'projects/pandok/' },
     ],
   },
   {
-    title: '운영자가 아침에 볼 화면을 만듭니다',
-    body: '실패마다 오던 알림을 평일 09:20 하루 요약으로 바꾸고, 모델 결과에는 버전과 비용 기록을 붙였습니다.',
-    evidence: [
-      { label: 'Re:봄 Slack 하루 요약', href: 'projects/rebom/#contribution-4' },
-      { label: 'Gold 버전 레지스트리', href: 'projects/rebom/#contribution-3' },
+    title: '틀린 숫자는 내보내지 않습니다',
+    story:
+      '옷쿼리에서 Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류하게 했습니다. Re:봄에서는 모델 결과에 버전을 붙여 검증된 버전만 서비스에 반영하고, 운영자는 평일 09:20 하루 요약 한 번으로 상태를 보게 했습니다.',
+    proof: { value: '09:20', label: '실패 알림 대신 매일 한 번 보는 운영 요약' },
+    links: [
+      { label: '옷쿼리 집계 보류', href: 'projects/clothes-query/#contribution-2' },
+      { label: 'Re:봄 하루 요약', href: 'projects/rebom/#contribution-4' },
     ],
+  },
+];
+
+/** 데이터 엔지니어 역량 — 각 역량을 직접 보여준 프로젝트만 표시 (팀원 담당 부분은 제외) */
+export const projectsShort = ['Re:봄', '옷쿼리', 'Pandok', '재깍오픈'] as const;
+export const competencies = [
+  {
+    name: '증분 수집 · 변경 감지',
+    can: '바뀐 데이터만 골라 처리하고, 사라진 데이터와 늦게 온 데이터까지 다룹니다.',
+    evidence: '하루 18,344건 중 실제로 바뀐 777건(4.2%)만 처리 · 늦게 도착한 이벤트로 게임 Run 복원',
+    tools: 'Python, SHA-256, Kinesis, Iceberg',
+    in: ['Re:봄', 'Pandok'],
+  },
+  {
+    name: '데이터 품질 · 계약',
+    can: '필드의 뜻과 검사 규칙을 문서로 먼저 합의하고, 어긋나면 다음 단계로 넘기지 않습니다.',
+    evidence: 'data_contract 문서 · format_rules.yaml · 결제 지문 · 금액 불일치 시 Gold 보류',
+    tools: 'YAML 규칙, 건수 · 합계 대조',
+    in: ['Re:봄', '옷쿼리'],
+  },
+  {
+    name: '레이어 설계 · 지표 모델링',
+    can: '원본 보존부터 분석용 테이블까지 계층을 나누고, 질문을 계산 가능한 지표로 바꿉니다.',
+    evidence: 'Bronze manifest · Silver 검사 · 분석용 Gold · 개발자 질문을 킬 수 · 생존 시간 지표로 정의',
+    tools: 'Spark, Iceberg, Athena, Snowflake',
+    in: ['Re:봄', '옷쿼리', 'Pandok'],
+  },
+  {
+    name: '오케스트레이션 · 재처리',
+    can: '업무 단위로 DAG를 나누고, 백필과 증분을 같은 코드로 다시 돌릴 수 있게 만듭니다.',
+    evidence: 'Re:봄 수집 · 하루 요약 DAG · 옷쿼리 퍼널 백필 / 증분 분리와 업무별 DAG',
+    tools: 'Airflow on AWS EKS',
+    in: ['Re:봄', '옷쿼리'],
+  },
+  {
+    name: '운영 · 관측',
+    can: '운영자가 아침에 한 번 보고 판단할 수 있는 형태로 상태와 비용을 모읍니다.',
+    evidence: '평일 09:20 Slack 하루 요약 · API 키 사용률 90% 경고 · Athena 실행 ID 공개',
+    tools: 'Slack Block Kit, Airflow',
+    in: ['Re:봄', '옷쿼리'],
+  },
+  {
+    name: '이벤트 기반 처리',
+    can: '이벤트 순서가 뒤섞이거나 중복돼도 결과가 틀리지 않게 처리합니다.',
+    evidence: '재깍오픈 재고 서비스 · Pandok 게임 순서 기준 이벤트 재정렬',
+    tools: 'Kinesis, API Gateway, Lambda, AWS EKS',
+    in: ['Pandok', '재깍오픈'],
+  },
+  {
+    name: 'AI 데이터 · MLOps 기초',
+    can: '모델 결과에 설정 · 입력 · 비용 기록을 붙여 같은 입력이면 같은 결과를 재현합니다.',
+    evidence: 'config_hash · input_hash 버전 레지스트리 · 활성 버전만 서비스 반영 · 호출별 토큰 · 비용 기록',
+    tools: 'Gemini Embedding, OpenRouter, pgvector',
+    in: ['Re:봄'],
   },
 ];
 
@@ -64,23 +129,13 @@ export const mlops = {
   ],
 };
 
-/** 기술 — 별점 대신 '어디서 무엇에 썼는지' */
-export const skills = [
-  { group: '오케스트레이션', items: 'Airflow', where: 'Re:봄 수집 DAG · 하루 요약 DAG, 옷쿼리 업무별 DAG와 재처리' },
-  { group: '배치 · 스트리밍', items: 'Spark, Kafka, Debezium CDC', where: '옷쿼리 Spark Silver · Gold, Kafka 기반 원장 · CDC 수집' },
-  { group: '저장 · 테이블', items: 'S3, Iceberg, PostgreSQL(pgvector), Athena, Snowflake', where: '메달리온 레이크, 옷쿼리 · Pandok Iceberg, Re:봄 서빙 DB' },
-  { group: '데이터 품질', items: '데이터 계약, 해시 변경 감지, 건수 대조', where: 'Re:봄 data_contract, 옷쿼리 format_rules · 결제 지문' },
-  { group: '인프라 · 배포', items: 'AWS EKS, Docker, Terraform, GitHub Actions', where: 'Re:봄 · 옷쿼리 EKS 운영, 이 포트폴리오의 자동 PDF 빌드' },
-  { group: 'AI 데이터', items: 'Gemini Embedding, OpenRouter, VLM 태깅', where: 'Re:봄 Gold 임베딩 적재 · 모델 비용 관리' },
-  { group: '언어', items: 'Python, SQL', where: '모든 프로젝트의 파이프라인 · 검증 쿼리' },
-];
-
 /** 성장 과정 */
 export const timeline = [
-  { when: '2020.03 – 2023.02', what: '동아대학교 경영정보학과', detail: '데이터베이스 · 통계 · 고객 행동 분석' },
-  { when: '2022.05 – 2022.12', what: '베스핀글로벌 클라우드 청년 인재 양성 과정 (1,120시간)', detail: 'AWS · Docker · Kubernetes · CI/CD' },
-  { when: '교육 전', what: '개인 프로젝트: 이커머스 이벤트 파이프라인 · Airflow 뉴스 ETL', detail: '비현실적인 퍼널 전환율(80~90%)을 발견해 데이터 생성 로직을 수정, RUN_ID 기반 재현성 확보' },
-  { when: '2026', what: 'SK planet AI 데이터 엔지니어 과정', detail: '1차 재깍오픈 → 2차 Pandok → 3차 옷쿼리 → 최종 Re:봄 (최우수상)' },
+  { when: '2020.03 – 2023.02', what: '동아대학교 경영정보학과', detail: '데이터를 쓰는 쪽의 질문을 배웠습니다. 데이터베이스 · 통계 · 고객 행동 분석' },
+  { when: '2022.05 – 2022.12', what: '베스핀글로벌 클라우드 청년 인재 양성 과정 (1,120시간)', detail: '파이프라인이 올라갈 인프라를 직접 다뤘습니다. AWS · Docker · Kubernetes · CI/CD' },
+  { when: '2024.04 – 2024.12', what: '영국 어학연수 (브라이튼 · 옥스퍼드)', detail: '이후 OPIc IH 취득' },
+  { when: '교육 전', what: '개인 프로젝트: 이커머스 이벤트 파이프라인 · Airflow 뉴스 ETL', detail: '"데이터를 의심하는 습관"이 시작된 곳. 비현실적인 퍼널 전환율(80~90%)을 이상치로 보고 생성 로직을 고쳤고, RUN_ID로 실행을 재현할 수 있게 했습니다' },
+  { when: '2026', what: 'SK planet AI 데이터 엔지니어 과정', detail: '이벤트 처리(재깍오픈) → 혼자 끝까지(Pandok) → 데이터 계약(옷쿼리) → 운영까지(Re:봄, 최우수상)' },
 ];
 
 export const certificates = [

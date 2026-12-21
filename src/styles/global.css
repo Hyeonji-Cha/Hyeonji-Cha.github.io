@@ -213,3 +213,59 @@ footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
   .detail-links .btn { border: 0; padding: 0; font-size: 9pt; }
   .detail-head .metrics { margin-top: 4mm; }
 }
+
+/* ---------- 소개 · 성향 ---------- */
+.about { max-width: 760px; }
+.about p { font-size: 17px; color: var(--ink-2); margin-bottom: 10px; }
+.traits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.trait { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: #fff; display: flex; flex-direction: column; break-inside: avoid; }
+.trait-num { font-size: 12px; font-weight: 800; color: var(--mine); letter-spacing: 0.08em; }
+.trait h3 { font-size: 19px; font-weight: 800; margin: 6px 0 10px; }
+.trait-story { color: var(--ink-2); font-size: 14.5px; flex: 1; }
+.trait-proof { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; display: flex; align-items: baseline; gap: 10px; }
+.trait-proof b { font-size: 24px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.trait-proof span { font-size: 13px; color: var(--muted); }
+.trait-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: 10px; }
+
+/* ---------- 역량 지도 ---------- */
+.comp-wrap { overflow-x: auto; }
+.comp { width: 100%; border-collapse: collapse; font-size: 14px; }
+.comp th { font-size: 12px; color: var(--muted); font-weight: 700; text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--ink); }
+.comp td { padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.comp tr { break-inside: avoid; }
+.comp .c-name { width: 190px; }
+.comp .c-name b { display: block; font-size: 15px; }
+.comp .c-tools { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.comp .c-can div:first-child { color: var(--ink); }
+.comp .c-ev { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.comp .c-p { width: 64px; text-align: center; white-space: nowrap; }
+.comp th.c-p { text-align: center; }
+.comp .dot { color: var(--mine); font-size: 16px; }
+.comp .nodot { color: var(--line-2); }
+.comp-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .traits { grid-template-columns: 1fr; }
+  .comp .c-name { width: 130px; }
+}
+@media print {
+  .about p { font-size: 10pt; margin-bottom: 2mm; }
+  .traits { gap: 3mm; }
+  .trait { padding: 3.5mm; }
+  .trait h3 { font-size: 11pt; margin: 1mm 0 2mm; }
+  .trait-story { font-size: 9pt; }
+  .trait-proof b { font-size: 13pt; }
+  .trait-proof span { font-size: 8pt; }
+  .comp { font-size: 8.8pt; }
+  .comp th, .comp td { padding: 1.8mm 1.8mm; }
+  .comp .c-name { width: 34mm; }
+  .comp .c-name b { font-size: 9.5pt; }
+  .comp .c-tools, .comp .c-ev { font-size: 8pt; }
+  .comp .c-p { width: 13mm; }
+}
+.pcard .shows { margin: 12px 0 0; padding: 10px 14px; background: var(--mine-soft); border-radius: 8px; font-weight: 600; color: var(--ink); font-size: 15px; }
+.pcard .shows span { display: block; font-size: 11.5px; font-weight: 800; color: var(--mine); letter-spacing: 0.04em; margin-bottom: 2px; }
+@media print { .pcard .shows { font-size: 9.5pt; padding: 2mm 3mm; margin-top: 2mm; } .pcard .shows span { font-size: 7.5pt; } }
+.shows-detail { margin: 14px 0 0; padding: 12px 16px; background: var(--mine-soft); border-left: 3px solid var(--mine); border-radius: 6px; font-weight: 600; font-size: 16px; max-width: 760px; }
+.shows-detail span { display: block; font-size: 11.5px; font-weight: 800; color: var(--mine); margin-bottom: 2px; }
+@media print { .shows-detail { font-size: 10pt; padding: 2.5mm 3.5mm; margin-top: 3mm; } .shows-detail span { font-size: 7.5pt; } }
