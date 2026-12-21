@@ -5,13 +5,13 @@ order: 3
 featured: false
 kind: SK planet AI 데이터 엔지니어 과정 2차 프로젝트
 period: '2026'
-summary: 실제 Steam 게임의 비공개 베타에서 개발자 동의를 받아 익명 플레이 로그를 모으고, 개발자가 게임을 바꿀 때마다 다시 물을 수 있는 지표로 바꾼 파이프라인.
+team: 개인 프로젝트 (1인)
+role: 수집 설계부터 Gold 지표까지 전 과정
+summary: 혼자 진행한 프로젝트. 실제 Steam 게임의 비공개 베타에서 개발자 동의를 받아 익명 플레이 로그를 모으고, 개발자가 게임을 바꿀 때마다 다시 물을 수 있는 지표로 바꾼 파이프라인.
 stack: [API Gateway, Lambda, Kinesis, S3, Iceberg, Snowflake, Athena, Streamlit]
 tags: [외부 고객 협업, 스트리밍 수집, 지연 도착 · 백필, 지표 정의]
 links: []
 ---
-
-<!-- TODO: 개인/팀 여부와 본인 담당 범위를 확인한 뒤 role을 확정하세요. -->
 
 ## 무엇을 했나
 
