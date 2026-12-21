@@ -339,3 +339,10 @@ footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
   .prose li { margin-bottom: 1mm; }
   .prose h2 { margin: 5mm 0 2mm; }
 }
+
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.quotes .peer { margin: 0; max-width: none; }
+.prose blockquote { margin: 10px 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.prose blockquote p { color: var(--ink); font-weight: 600; margin: 4px 0; }
+@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
+@media print { .quotes { gap: 3mm; margin-top: 3mm; } .prose blockquote { padding: 2mm 3.5mm; margin: 2mm 0 3mm; } }

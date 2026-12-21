@@ -1,5 +1,5 @@
 ---
-import { jdFit, strength, peerReview } from '../data/profile';
+import { jdFit, strength, peerReview, judgeReview } from '../data/profile';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 interface Props { links?: boolean; part?: 'all' | 'intro' | 'table' }
 const { links = true, part = 'all' } = Astro.props;
@@ -32,7 +32,11 @@ const table = part !== 'intro';
   ))}
 </div>}
 
-{intro && <figure class="peer">
-  <blockquote>“{peerReview.quote}”</blockquote>
-  <figcaption>— {peerReview.source}</figcaption>
-</figure>}
+{intro && <div class="quotes">
+  {[judgeReview, peerReview].map((q) => (
+    <figure class="peer">
+      <blockquote>“{q.quote}”</blockquote>
+      <figcaption>— {q.source}</figcaption>
+    </figure>
+  ))}
+</div>}

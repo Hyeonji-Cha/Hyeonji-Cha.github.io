@@ -34,6 +34,12 @@ export const peerReview = {
   source: '최종 프로젝트 동료 평가',
 };
 
+/** 최종 발표 기업 심사위원 평가 (Re:봄 팀 전체에 대한 평가, 원문 그대로) */
+export const judgeReview = {
+  quote: '명확한 주제와 데이터 파이프라인 구현. 주장의 근거가 탄탄함',
+  source: 'Re:봄 최종 발표 기업 심사위원 평가 (팀 전체)',
+};
+
 /** 강점 한 줄 — 채용 공고 요구사항 섹션 맨 위에 */
 export const strength = {
   title: '파이프라인이 "성공"한 뒤에, 데이터가 "맞는지"까지 확인하는 장치를 만듭니다.',
