@@ -4,7 +4,7 @@ export const profile = {
   name: '차현지',
   nameEn: 'HYEONJI CHA',
   role: 'Data Engineer',
-  headline: '데이터의 수집부터 활용까지, 신뢰할 수 있는 파이프라인을 설계합니다.',
+  headline: '신호를 그대로 믿지 않고, 믿을 수 있는 데이터를 만듭니다.',
   tagline: '수정일보다 데이터를 확인하고, 모델 결과의 출처까지 기록합니다.',
   intro:
     '공공 API 수집부터 Bronze · Silver · Gold, 운영 모니터링까지 매일 돌아가는 파이프라인을 만들었습니다. 원천이 주는 신호도 검증 대상이라는 기준으로, 믿고 쓸 수 있는 데이터를 만듭니다.',
@@ -18,7 +18,7 @@ export const profile = {
 /** 상단 핵심 수치 3개 — 프로젝트 셋에서 하나씩 */
 export const headlineMetrics = [
   { value: '최우수상', label: '최종 프로젝트 Re:봄', note: 'SK planet AI 데이터 엔지니어 과정 기업 매칭 발표회' },
-  { value: '4.2%', label: '하루 처리량만 골라 처리', note: 'Re:봄 · 수정일 대신 내용 해시로 바뀐 공고만' },
+  { value: '4.2%', label: '바뀐 데이터만 골라 처리', note: 'Re:봄 · 하루 18,344건 중 내용이 바뀐 777건' },
   { value: '1인', label: '외부 고객과 지표 정의부터 분석까지', note: 'Pandok · 실제 Steam 게임 개발자와 협업' },
 ];
 
@@ -169,7 +169,7 @@ export const timeline = [
   { when: '2020.03 – 2023.02', what: '동아대학교 경영정보학과', detail: '데이터를 쓰는 쪽의 질문을 배웠습니다. 데이터베이스 · 통계 · 고객 행동 분석' },
   { when: '2022.05 – 2022.12', what: '베스핀글로벌 클라우드 청년 인재 양성 과정 (1,120시간)', detail: '파이프라인이 올라갈 인프라를 직접 다뤘습니다. AWS · Docker · Kubernetes · CI/CD' },
   { when: '2024.04 – 2024.12', what: '영국 어학연수 (브라이튼 · 옥스퍼드)', detail: '이후 OPIc IH 취득' },
-  { when: '교육 전', what: '개인 프로젝트: 이커머스 이벤트 파이프라인 · Airflow 뉴스 ETL', detail: '"데이터를 의심하는 습관"이 시작된 곳. 비현실적인 퍼널 전환율(80~90%)을 이상치로 보고 생성 로직을 고쳤고, RUN_ID로 실행을 재현할 수 있게 했습니다' },
+  { when: '2026 상반기', what: '교육 전 개인 프로젝트: 이커머스 이벤트 파이프라인 · Airflow 뉴스 ETL', detail: '"데이터를 의심하는 습관"이 시작된 곳. 비현실적인 퍼널 전환율(80~90%)을 이상치로 보고 생성 로직을 고쳤고, RUN_ID로 실행을 재현할 수 있게 했습니다' },
   { when: '2026', what: 'SK planet AI 데이터 엔지니어 과정', detail: '이벤트 처리(재깍오픈) → 혼자 끝까지(Pandok) → 데이터 계약(옷쿼리) → 운영까지(Re:봄, 최우수상)' },
 ];
 
