@@ -27,6 +27,21 @@ links:
     href: https://github.com/lemin37-dev/re-bom
   - label: 최종 발표 영상
     href: https://www.youtube.com/live/xBl8QkcN6NU
+code:
+  - label: 증분 수집 · 해시 변경 감지
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/ingestion/rescue_incremental.py
+  - label: 수집 모듈 전체
+    href: https://github.com/lemin37-dev/re-bom/tree/develop/src/rebom/ingestion
+  - label: 수집 DAG
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/dags/rescue_ingest.py
+  - label: 데이터 계약 문서
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/docs/data_contract.md
+  - label: Gold 버전 레지스트리
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/common/gold_version_registry.py
+  - label: Slack 하루 요약
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/common/daily_summary.py
+  - label: 하루 요약 DAG
+    href: https://github.com/lemin37-dev/re-bom/blob/develop/dags/daily_alert.py
 diagram: rebom
 ---
 

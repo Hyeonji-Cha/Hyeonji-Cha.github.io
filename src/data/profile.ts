@@ -15,11 +15,11 @@ export const profile = {
   keyStack: ['Python', 'SQL', 'Airflow', 'Spark', 'Kafka', 'Iceberg', 'AWS EKS', 'PostgreSQL'],
 };
 
-/** 상단 핵심 수치 3개 */
+/** 상단 핵심 수치 3개 — 프로젝트 셋에서 하나씩 */
 export const headlineMetrics = [
-  { value: '최우수상', label: 'SK planet AI 데이터 엔지니어 과정 최종 프로젝트', note: 'Re:봄' },
-  { value: '4.2%', label: '하루 처리량으로 축소', note: '18,344건 중 실제로 바뀐 777건만 처리' },
-  { value: '76.7%', label: '놓칠 뻔한 사진 변경 포착', note: '수정일이 그대로인 사진 추가 267/348칸' },
+  { value: '최우수상', label: '최종 프로젝트 Re:봄', note: 'SK planet AI 데이터 엔지니어 과정 기업 매칭 발표회' },
+  { value: '4.2%', label: '하루 처리량만 골라 처리', note: 'Re:봄 · 수정일 대신 내용 해시로 바뀐 공고만' },
+  { value: '1인', label: '외부 고객과 지표 정의부터 분석까지', note: 'Pandok · 실제 Steam 게임 개발자와 협업' },
 ];
 
 /** 나는 어떤 사람인가 — 첫 화면 아래에 1인칭으로 */
@@ -28,32 +28,27 @@ export const about = [
   '프로젝트를 할 때마다 가장 먼저 묻는 것은 "이 숫자를 믿어도 되는가"입니다. 원천이 주는 신호, 팀원이 넘겨준 필드, 모델이 만든 결과까지 확인할 수 있는 형태로 남기는 일을 좋아합니다.',
 ];
 
-/** 이런 엔지니어입니다 — 성향 3가지, 각각 실제 장면과 근거 */
+/** 이런 엔지니어입니다 — 성향 3가지, 각각 실제 장면과 근거 (본문은 두 문장 이내) */
 export const traits = [
   {
     title: '신호를 그대로 믿지 않습니다',
-    story:
-      '교육 전 개인 프로젝트에서 퍼널 전환율이 80~90%로 나오자 "좋은 결과"가 아니라 이상치로 보고 데이터 생성 로직을 고쳤습니다. Re:봄에서는 EDA에서 이상한 수치를 보고 공공 API의 수정일을 의심했고, 공고와 사진의 내용 해시를 비교하는 방식으로 바꿨습니다.',
-    proof: { value: '76.7%', label: '수정일로는 놓쳤을 사진 변경을 포착' },
-    links: [
-      { label: 'Re:봄 증분 수집', href: 'projects/rebom/#contribution-1' },
-    ],
+    story: 'Re:봄 EDA에서 이상한 수치를 보고 공공 API의 수정일을 의심했고, 내용 해시를 비교하는 방식으로 바꿨습니다. 교육 전에도 퍼널 전환율 80~90%를 "좋은 결과"가 아니라 이상치로 봤습니다.',
+    proof: { value: '76.7%', label: '수정일로는 놓쳤을 사진 변경' },
+    links: [{ label: 'Re:봄 증분 수집', href: 'projects/rebom/#contribution-1' }],
   },
   {
     title: '숫자의 기준부터 맞춥니다',
-    story:
-      '코드를 쓰기 전에 수집과 정제가 같은 필드를 같은 뜻으로 읽도록 데이터 계약을 먼저 썼습니다. Pandok에서는 게임 개발자의 "좋은 선택"이라는 말을 킬 수와 생존 시간으로 함께 정의했습니다.',
-    proof: { value: '1인', label: '실제 Steam 게임 개발자와 직접 지표 협의' },
+    story: '게임 개발자의 "더 좋은 선택"이라는 말을 선택 이후의 킬 수와 생존 시간으로 함께 정의했습니다. 팀에서는 코드보다 데이터 계약을 먼저 써서 같은 필드를 같은 뜻으로 읽게 했습니다.',
+    proof: { value: '3개', label: '개발자의 질문을 계산 가능한 지표로' },
     links: [
+      { label: 'Pandok 지표 정의', href: 'projects/pandok/#contribution-1' },
       { label: 'Re:봄 데이터 계약', href: 'projects/rebom/#contribution-2' },
-      { label: 'Pandok', href: 'projects/pandok/' },
     ],
   },
   {
     title: '틀린 숫자는 내보내지 않습니다',
-    story:
-      '옷쿼리에서 Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류하게 했습니다. Re:봄에서는 모델 결과에 버전을 붙여 검증된 버전만 서비스에 반영하고, 운영자는 평일 09:20 하루 요약 한 번으로 상태를 보게 했습니다.',
-    proof: { value: '09:20', label: '실패 알림 대신 매일 한 번 보는 운영 요약' },
+    story: '옷쿼리에서 Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류하게 했습니다. 확인이 필요한 건은 자동으로 넘기지 않고, 운영자가 아침에 한 번 보고 판단하게 모았습니다.',
+    proof: { value: '09:20', label: '매일 한 번 보는 운영 요약' },
     links: [
       { label: '옷쿼리 집계 보류', href: 'projects/clothes-query/#contribution-2' },
       { label: 'Re:봄 하루 요약', href: 'projects/rebom/#contribution-4' },
@@ -61,55 +56,61 @@ export const traits = [
   },
 ];
 
+/** 함께 일한 동료의 평가 (최종 프로젝트 동료 평가, 원문 그대로) */
+export const peerReview = {
+  quote: '팀원 간 소통이 원활하게 잘 되도록 노력하고, 설계 단계에서부터 많은 고민을 하는 모습이 좋았습니다.',
+  source: '최종 프로젝트 동료 평가',
+};
+
 /** 데이터 엔지니어 역량 — 각 역량을 직접 보여준 프로젝트만 표시 (팀원 담당 부분은 제외) */
 export const projectsShort = ['Re:봄', '옷쿼리', 'Pandok', '재깍오픈'] as const;
 export const competencies = [
   {
     name: '증분 수집 · 변경 감지',
     can: '바뀐 데이터만 골라 처리하고, 사라진 데이터와 늦게 온 데이터까지 다룹니다.',
-    evidence: '하루 18,344건 중 실제로 바뀐 777건(4.2%)만 처리 · 늦게 도착한 이벤트로 게임 Run 복원',
+    evidence: 'API 총건수 대조 · 사라진 공고 재조회 후 보류 · 늦게 도착한 종료 이벤트로 Run 재복원',
     tools: 'Python, SHA-256, Kinesis, Iceberg',
     in: ['Re:봄', 'Pandok'],
   },
   {
     name: '데이터 품질 · 계약',
-    can: '필드의 뜻과 검사 규칙을 문서로 먼저 합의하고, 어긋나면 다음 단계로 넘기지 않습니다.',
-    evidence: 'data_contract 문서 · format_rules.yaml · 결제 지문 · 금액 불일치 시 Gold 보류',
+    can: '필드의 뜻과 검사 규칙을 먼저 합의하고, 어긋나면 다음 단계로 넘기지 않습니다.',
+    evidence: 'data_contract 문서 · format_rules.yaml · 결제 지문 · Gateway와 Lambda의 이중 계약 검증',
     tools: 'YAML 규칙, 건수 · 합계 대조',
-    in: ['Re:봄', '옷쿼리'],
+    in: ['Re:봄', '옷쿼리', 'Pandok'],
   },
   {
     name: '레이어 설계 · 지표 모델링',
     can: '원본 보존부터 분석용 테이블까지 계층을 나누고, 질문을 계산 가능한 지표로 바꿉니다.',
-    evidence: 'Bronze manifest · Silver 검사 · 분석용 Gold · 개발자 질문을 킬 수 · 생존 시간 지표로 정의',
+    evidence: '실행별 Bronze manifest · Silver 검사 · 분석용 Gold A · Run · 진행 · 아이템 · 선택 관점의 Gold',
     tools: 'Spark, Iceberg, Athena, Snowflake',
     in: ['Re:봄', '옷쿼리', 'Pandok'],
   },
   {
     name: '오케스트레이션 · 재처리',
-    can: '업무 단위로 DAG를 나누고, 백필과 증분을 같은 코드로 다시 돌릴 수 있게 만듭니다.',
-    evidence: 'Re:봄 수집 · 하루 요약 DAG · 옷쿼리 퍼널 백필 / 증분 분리와 업무별 DAG',
+    can: '업무 단위로 작업을 나누고, 백필과 증분을 같은 코드로 다시 돌릴 수 있게 만듭니다.',
+    evidence: '수집 · 하루 요약 DAG · 퍼널 백필 / 증분 분리 · Iceberg 기반 Run 재처리',
     tools: 'Airflow on AWS EKS',
-    in: ['Re:봄', '옷쿼리'],
+    in: ['Re:봄', '옷쿼리', 'Pandok'],
   },
   {
-    name: '운영 · 관측',
-    can: '운영자가 아침에 한 번 보고 판단할 수 있는 형태로 상태와 비용을 모읍니다.',
-    evidence: '평일 09:20 Slack 하루 요약 · API 키 사용률 90% 경고 · Athena 실행 ID 공개',
+    name: '운영 · 관측 · 비용',
+    can: '운영자가 아침에 한 번 보고 판단할 수 있게 상태와 비용을 모읍니다.',
+    evidence: '레이어별 확인 항목과 이상 건수 요약 · API 키 사용률 경고 · 스트리밍은 테스트 시간에만 가동',
     tools: 'Slack Block Kit, Airflow',
-    in: ['Re:봄', '옷쿼리'],
+    in: ['Re:봄', '옷쿼리', 'Pandok'],
   },
   {
     name: '이벤트 기반 처리',
     can: '이벤트 순서가 뒤섞이거나 중복돼도 결과가 틀리지 않게 처리합니다.',
-    evidence: '재깍오픈 재고 서비스 · Pandok 게임 순서 기준 이벤트 재정렬',
+    evidence: '주문 이벤트로 재고 차감 · 도착 순서가 아닌 게임 순서로 이벤트 재정렬',
     tools: 'Kinesis, API Gateway, Lambda, AWS EKS',
     in: ['Pandok', '재깍오픈'],
   },
   {
     name: 'AI 데이터 · MLOps 기초',
     can: '모델 결과에 설정 · 입력 · 비용 기록을 붙여 같은 입력이면 같은 결과를 재현합니다.',
-    evidence: 'config_hash · input_hash 버전 레지스트리 · 활성 버전만 서비스 반영 · 호출별 토큰 · 비용 기록',
+    evidence: '설정 · 입력 해시 버전 레지스트리 · 활성 버전만 서비스 반영 · 호출별 토큰 · 비용 기록',
     tools: 'Gemini Embedding, OpenRouter, pgvector',
     in: ['Re:봄'],
   },

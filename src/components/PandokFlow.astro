@@ -1,0 +1,37 @@
+---
+// Pandok 데이터 흐름. 개인 프로젝트라 모든 단계가 본인 담당.
+const st = [
+  { x: 20, t1: '게임 클라이언트', t2: '비공개 Steam 베타', src: true },
+  { x: 150, t1: 'API Gateway', t2: '개인정보 제거' },
+  { x: 280, t1: 'Lambda', t2: '이벤트 계약 재검증' },
+  { x: 410, t1: 'Kinesis → S3', t2: 'Bronze 원본 보존' },
+  { x: 540, t1: 'Silver · Iceberg', t2: 'Run 복원 · 재처리' },
+  { x: 670, t1: 'Gold', t2: '질문 중심 지표' },
+  { x: 800, t1: '분석 화면', t2: 'Streamlit · Cortex' },
+];
+const W = 120, H = 62, Y = 70;
+---
+<figure class="figure">
+  <div class="legend"><span><i class="m"></i>모든 단계를 혼자 설계 · 구현</span></div>
+  <svg viewBox="0 0 940 250" role="img" aria-label="Pandok 데이터 흐름: 게임 클라이언트에서 API Gateway, Lambda, Kinesis와 S3 Bronze, Silver Iceberg, Gold를 거쳐 분석 화면으로 가며, 개발자와 지표를 정의하고 Snowflake와 Athena로 결과를 대조">
+    <defs>
+      <marker id="pd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b939c" /></marker>
+    </defs>
+    <path d="M80,66 L80,36 L730,36 L730,66" fill="none" stroke="#d9682b" stroke-width="1.6" stroke-dasharray="5 4" />
+    <text x="405" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#d9682b">게임 개발자와 질문 → 지표 정의 (PDF · 대화 · 공유 문서)</text>
+    {st.map((s, i) => (
+      <g>
+        <rect x={s.x} y={Y} width={W} height={H} rx="9" fill={s.src ? '#ffffff' : '#fbeee5'} stroke={s.src ? '#c9cfd6' : '#d9682b'} stroke-width={s.src ? 1.2 : 1.8} stroke-dasharray={s.src ? '4 3' : undefined} />
+        <text x={s.x + W / 2} y={Y + 26} text-anchor="middle" font-size="14" font-weight="800" fill="#16191d">{s.t1}</text>
+        <text x={s.x + W / 2} y={Y + 46} text-anchor="middle" font-size="11.5" fill="#5b6470">{s.t2}</text>
+        {i < st.length - 1 && <line x1={s.x + W + 2} y1={Y + H / 2} x2={st[i + 1].x - 3} y2={Y + H / 2} stroke="#8b939c" stroke-width="1.4" marker-end="url(#pd-arrow)" />}
+      </g>
+    ))}
+    <rect x="540" y="176" width="250" height="48" rx="9" fill="#fbeee5" stroke="#d9682b" stroke-width="1.8" />
+    <text x="665" y="198" text-anchor="middle" font-size="13" font-weight="800" fill="#16191d">Snowflake ↔ Athena 대조</text>
+    <text x="665" y="215" text-anchor="middle" font-size="11.5" fill="#5b6470">같은 Gold의 행 수 · 핵심 합계</text>
+    <line x1="730" y1="134" x2="700" y2="173" stroke="#8b939c" stroke-width="1.4" marker-end="url(#pd-arrow)" />
+    <text x="600" y="160" text-anchor="middle" font-size="11.5" fill="#5b6470">늦게 온 종료 이벤트 → Run 다시 복원</text>
+  </svg>
+  <figcaption>익명 이벤트가 개발자의 질문에 답하는 지표가 되기까지. 개인 프로젝트로 전 과정을 직접 만들었습니다.</figcaption>
+</figure>

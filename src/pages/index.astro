@@ -44,7 +44,7 @@ const others = projects.filter((p) => !p.data.featured);
       </div>
       {others.length > 0 && (
         <>
-          <h3 style="margin:32px 0 14px;font-size:16px">이전 과정 프로젝트</h3>
+          <h3 style="margin:32px 0 14px;font-size:16px">그 밖의 프로젝트</h3>
           <div class="pgrid-small">
             {others.map((p) => <ProjectCard project={p} compact href={`${base}projects/${p.id}/`} />)}
           </div>

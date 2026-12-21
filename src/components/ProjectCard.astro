@@ -11,11 +11,6 @@ const Tag = href ? 'a' : 'div';
   <div class="sub">{d.subtitle}</div>
   {d.shows && <p class="shows"><span>이 프로젝트가 보여주는 것</span>{d.shows}</p>}
   <p class="sum">{d.summary}</p>
-  {!compact && d.metrics.length > 0 && (
-    <div class="mini-metrics">
-      {d.metrics.map((m) => <span><b>{m.value}</b>{m.label}</span>)}
-    </div>
-  )}
   <div class="meta">
     <span><b>기간</b> {d.period}</span>
     {d.team && <span><b>팀</b> {d.team}</span>}

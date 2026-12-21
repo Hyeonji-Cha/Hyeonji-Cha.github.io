@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import RebomFlow from './RebomFlow.astro';
 import ClothesQueryFlow from './ClothesQueryFlow.astro';
+import PandokFlow from './PandokFlow.astro';
 interface Props { project: CollectionEntry<'projects'>; headingTag?: 'h1' | 'h2' }
 const { project, headingTag = 'h1' } = Astro.props;
 const d = project.data;
@@ -34,6 +35,13 @@ const H = headingTag;
 </div>
 {d.diagram === 'rebom' && <RebomFlow />}
 {d.diagram === 'clothes-query' && <ClothesQueryFlow />}
+{d.diagram === 'pandok' && <PandokFlow />}
+{d.code.length > 0 && (
+  <div class="code-box">
+    <div class="code-title">제가 작성한 코드 <span>팀 저장소에서 제 커밋이 모인 파일로 바로 연결됩니다</span></div>
+    <ul>{d.code.map((c) => <li><a href={c.href}>{c.label}</a><span class="code-path">{c.href.replace(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(blob|tree)\/[^/]+\//, '')}</span></li>)}</ul>
+  </div>
+)}
 <article class="prose">
   <Content />
 </article>

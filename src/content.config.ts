@@ -22,7 +22,8 @@ const projects = defineCollection({
       .array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() }))
       .default([]),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-    diagram: z.enum(['rebom', 'clothes-query']).optional(),
+    code: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    diagram: z.enum(['rebom', 'clothes-query', 'pandok']).optional(),
   }),
 });
 

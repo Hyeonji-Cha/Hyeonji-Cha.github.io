@@ -14,6 +14,17 @@ tags: [CDC, 데이터 계약, 데이터 정합성, 증분 배치, 백필]
 links:
   - label: GitHub (팀 저장소)
     href: https://github.com/josiah113366-sketch/clothes-query
+code:
+  - label: 공통 검사 규칙 format_rules.yaml
+    href: https://github.com/josiah113366-sketch/clothes-query/blob/main/docs/contracts/format_rules.yaml
+  - label: 결제 지문
+    href: https://github.com/josiah113366-sketch/clothes-query/blob/main/pipelines/payment_fingerprint.py
+  - label: Silver 파이프라인
+    href: https://github.com/josiah113366-sketch/clothes-query/tree/main/pipelines/silver
+  - label: Gold A (분석용)
+    href: https://github.com/josiah113366-sketch/clothes-query/tree/main/pipelines/gold_a
+  - label: 퍼널 백필 · 증분
+    href: https://github.com/josiah113366-sketch/clothes-query/blob/main/pipelines/funnel_incremental.py
 diagram: clothes-query
 ---
 

@@ -298,3 +298,19 @@ footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
 .hero-top { display: flex; align-items: center; gap: 18px; }
 .photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex: none; }
 @media print { .photo { width: 24mm; height: 24mm; } }
+
+/* ---------- 내가 작성한 코드 ---------- */
+.code-box { margin: 18px 0 4px; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; background: var(--bg-soft); break-inside: avoid; }
+.code-title { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
+.code-title span { font-weight: 500; font-size: 12.5px; color: var(--muted); margin-left: 8px; }
+.code-box ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.code-box li { font-size: 14px; display: flex; flex-direction: column; }
+.code-box li a::before { content: '</> '; color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
+.code-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 760px) { .code-box ul { grid-template-columns: 1fr; } }
+@media print { .code-box { padding: 2.5mm 3.5mm; margin-top: 3mm; } .code-box li { font-size: 8.8pt; } .code-path { font-size: 7.5pt; } .code-title { font-size: 9.5pt; } }
+
+.peer { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px; max-width: 760px; }
+.peer blockquote { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.peer figcaption { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+@media print { .peer { margin-top: 4mm; padding: 2.5mm 4mm; } .peer blockquote { font-size: 9.8pt; } .peer figcaption { font-size: 8pt; } }
