@@ -8,6 +8,7 @@ import CompetencyMap from '../components/CompetencyMap.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectBody from '../components/ProjectBody.astro';
 import Growth from '../components/Growth.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { profile } from '../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -44,7 +45,11 @@ const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
         <div class="pgrid-small">{others.map((p) => <ProjectCard project={p} compact />)}</div>
       </section>
       <section>
-        <h2 class="section-title">성장 과정</h2>
+        <h2 class="section-title">교육 과정에서 성장한 것</h2>
+        <BeforeAfter />
+      </section>
+      <section>
+        <h2 class="section-title">걸어온 길</h2>
         <Growth />
       </section>
       <p class="pdf-foot">웹 버전: {site} · {profile.email}</p>

@@ -6,6 +6,7 @@ import Traits from '../components/Traits.astro';
 import CompetencyMap from '../components/CompetencyMap.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Growth from '../components/Growth.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -55,7 +56,16 @@ const others = projects.filter((p) => !p.data.featured);
   <section id="growth">
     <div class="wrap">
       <div class="eyebrow">Growth</div>
-      <h2 class="section-title">성장 과정</h2>
+      <h2 class="section-title">교육 과정에서 성장한 것</h2>
+      <p class="section-lead">교육을 시작하기 전에 만든 포트폴리오와 지금을 같은 기준으로 나란히 놓았습니다.</p>
+      <BeforeAfter />
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="eyebrow">Path</div>
+      <h2 class="section-title">걸어온 길</h2>
       <p class="section-lead">데이터를 쓰는 쪽에서 출발해, 인프라를 거쳐, 지금은 둘 사이의 파이프라인을 만듭니다.</p>
       <Growth />
     </div>

@@ -33,7 +33,7 @@ export const traits = [
   {
     title: '신호를 그대로 믿지 않습니다',
     story:
-      '교육 전 개인 프로젝트에서 퍼널 전환율이 80~90%로 나오자 "좋은 결과"가 아니라 이상치로 보고 데이터 생성 로직을 고쳤습니다. Re:봄에서는 공공 API의 수정일 대신 공고와 사진의 내용 해시를 비교했습니다.',
+      '교육 전 개인 프로젝트에서 퍼널 전환율이 80~90%로 나오자 "좋은 결과"가 아니라 이상치로 보고 데이터 생성 로직을 고쳤습니다. Re:봄에서는 EDA에서 이상한 수치를 보고 공공 API의 수정일을 의심했고, 공고와 사진의 내용 해시를 비교하는 방식으로 바꿨습니다.',
     proof: { value: '76.7%', label: '수정일로는 놓쳤을 사진 변경을 포착' },
     links: [
       { label: 'Re:봄 증분 수집', href: 'projects/rebom/#contribution-1' },
@@ -128,6 +128,40 @@ export const mlops = {
     'Databricks 등 관리형 데이터 플랫폼 운영 경험 확장',
   ],
 };
+
+/** 교육 전(2026.06 노션 포트폴리오)과 지금 비교 */
+export const beforeAfter = [
+  {
+    area: '데이터 품질',
+    before: '퍼널 전환율 80~90%를 이상치로 보고 생성 로직을 고침. Great Expectations 검증은 "도입 진행 중"',
+    after: '코드보다 데이터 계약을 먼저 합의하고, Silver 금액이 맞지 않으면 Gold 집계를 보류',
+  },
+  {
+    area: '수집',
+    before: '뉴스 API를 Airflow로 반복 수집하는 배치 ETL',
+    after: '공공 API의 수정일을 의심해 내용 해시로 증분 수집, API가 알려주지 않는 누락 공고까지 감지해 보류',
+  },
+  {
+    area: '실패 감지 · 운영',
+    before: 'Slack 알림과 Airflow 로그로 수집 · 적재 실패를 확인',
+    after: '실패마다 오던 알림을 출근 시간 하루 요약으로 바꾸고, 레이어별 확인 항목 · 이상 건수 · API 키 사용률을 한 화면에',
+  },
+  {
+    area: '재현성',
+    before: 'RUN_ID로 실행 결과를 나눠 저장',
+    after: 'config_hash · input_hash · publish_id로 모델 결과까지 버전을 붙이고, 검증된 버전만 서비스에 반영',
+  },
+  {
+    area: '규모 · 환경',
+    before: 'Kafka · Spark · DuckDB를 로컬에서 실행',
+    after: 'Spark · Kafka CDC · Iceberg · Athena · Airflow를 AWS EKS 위에서 운영',
+  },
+  {
+    area: '협업',
+    before: '개인 프로젝트 2개와 인프라 중심의 클라우드 팀 프로젝트',
+    after: '6인 팀에서 필드의 뜻을 합의하고, 실제 게임 개발자와 직접 지표를 정의',
+  },
+];
 
 /** 성장 과정 */
 export const timeline = [

@@ -1,0 +1,18 @@
+---
+import { beforeAfter } from '../data/profile';
+---
+<div class="ba">
+  <div class="ba-head">
+    <div></div>
+    <div class="ba-col-title before">교육 전 <span>2026.06 포트폴리오</span></div>
+    <div class="ba-col-title after">지금 <span>과정 4개 프로젝트 이후</span></div>
+  </div>
+  {beforeAfter.map((r) => (
+    <div class="ba-row">
+      <div class="ba-area">{r.area}</div>
+      <div class="ba-before">{r.before}</div>
+      <div class="ba-after">{r.after}</div>
+    </div>
+  ))}
+  <p class="ba-note">관심사는 처음부터 같았습니다. 교육 전 포트폴리오의 소개도 "믿고 쓸 수 있는 데이터 구조를 만드는 데이터 엔지니어 지원자"였습니다. 달라진 것은 그 관심을 실제 운영 수준으로 구현하는 깊이입니다.</p>
+</div>
