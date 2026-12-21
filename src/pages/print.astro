@@ -3,8 +3,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Traits from '../components/Traits.astro';
-import CompetencyMap from '../components/CompetencyMap.astro';
+import JdFit from '../components/JdFit.astro';
+import StackDepth from '../components/StackDepth.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectBody from '../components/ProjectBody.astro';
 import Growth from '../components/Growth.astro';
@@ -20,16 +20,20 @@ const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
   <div class="wrap">
     <!-- 1쪽: 요약 -->
     <Hero />
-    <section>
-      <h2 class="section-title">이런 엔지니어입니다</h2>
-      <Traits links={false} />
-    </section>
-
-    <!-- 2쪽: 역량 지도 -->
+    <JdFit part="intro" />
+    <!-- 2쪽: 공고 요구사항 → 결과 -->
     <div class="page-break">
       <section>
-        <h2 class="section-title">데이터 엔지니어로서 할 수 있는 것</h2>
-        <CompetencyMap />
+        <h2 class="section-title">채용 공고가 요구하는 것, 제가 낸 결과</h2>
+        <JdFit links={false} part="table" />
+      </section>
+    </div>
+
+    <!-- 3쪽: 기술 스택 깊이 -->
+    <div class="page-break">
+      <section>
+        <h2 class="section-title">기술 스택: 어디까지 해봤나</h2>
+        <StackDepth />
       </section>
     </div>
 
@@ -40,7 +44,7 @@ const site = new URL(import.meta.env.BASE_URL, Astro.site).href;
 
     <!-- 마지막: 그 밖의 프로젝트 · 성장 (쪽을 새로 시작하지 않고 이어서) -->
     <div>
-      <section>
+      <section class="keep">
         <h2 class="section-title">그 밖의 프로젝트</h2>
         <div class="pgrid-small">{others.map((p) => <ProjectCard project={p} compact />)}</div>
       </section>

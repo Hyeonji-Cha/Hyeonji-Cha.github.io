@@ -1,0 +1,38 @@
+---
+import { jdFit, strength, peerReview } from '../data/profile';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+interface Props { links?: boolean; part?: 'all' | 'intro' | 'table' }
+const { links = true, part = 'all' } = Astro.props;
+const intro = part !== 'table';
+const table = part !== 'intro';
+---
+{intro && <div class="strength">
+  <div class="strength-label">가장 자신 있는 것</div>
+  <p class="strength-title">{strength.title}</p>
+  <p class="strength-body">{strength.body}</p>
+</div>}
+
+{table && <div class="fit">
+  {jdFit.map((r) => (
+    <article class="fit-row">
+      <div class="fit-req">
+        <span class={`lv ${r.level.startsWith('필수') ? 'must' : 'pref'}`}>{r.level}</span>
+        <h3>{r.req}</h3>
+        <div class="fit-detail">{r.detail}</div>
+      </div>
+      <div class="fit-res">
+        <div class="fit-value"><b>{r.value}</b><span>{r.result}</span></div>
+        <p class="fit-how">{r.how}</p>
+        <div class="fit-ev">
+          {links ? <a href={base + r.project.href}>{r.project.label} 자세히 →</a> : <span class="fit-proj">{r.project.label}</span>}
+          {r.code.map((c) => <a class="code" href={c.href}>{c.label}</a>)}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>}
+
+{intro && <figure class="peer">
+  <blockquote>“{peerReview.quote}”</blockquote>
+  <figcaption>— {peerReview.source}</figcaption>
+</figure>}

@@ -28,92 +28,150 @@ export const about = [
   '프로젝트를 할 때마다 가장 먼저 묻는 것은 "이 숫자를 믿어도 되는가"입니다. 원천이 주는 신호, 팀원이 넘겨준 필드, 모델이 만든 결과까지 확인할 수 있는 형태로 남기는 일을 좋아합니다.',
 ];
 
-/** 이런 엔지니어입니다 — 성향 3가지, 각각 실제 장면과 근거 (본문은 두 문장 이내) */
-export const traits = [
-  {
-    title: '신호를 그대로 믿지 않습니다',
-    story: 'Re:봄 EDA에서 이상한 수치를 보고 공공 API의 수정일을 의심했고, 내용 해시를 비교하는 방식으로 바꿨습니다. 교육 전에도 퍼널 전환율 80~90%를 "좋은 결과"가 아니라 이상치로 봤습니다.',
-    proof: { value: '76.7%', label: '수정일로는 놓쳤을 사진 변경' },
-    links: [{ label: 'Re:봄 증분 수집', href: 'projects/rebom/#contribution-1' }],
-  },
-  {
-    title: '숫자의 기준부터 맞춥니다',
-    story: '게임 개발자의 "더 좋은 선택"이라는 말을 선택 이후의 킬 수와 생존 시간으로 함께 정의했습니다. 팀에서는 코드보다 데이터 계약을 먼저 써서 같은 필드를 같은 뜻으로 읽게 했습니다.',
-    proof: { value: '3개', label: '개발자의 질문을 계산 가능한 지표로' },
-    links: [
-      { label: 'Pandok 지표 정의', href: 'projects/pandok/#contribution-1' },
-      { label: 'Re:봄 데이터 계약', href: 'projects/rebom/#contribution-2' },
-    ],
-  },
-  {
-    title: '틀린 숫자는 내보내지 않습니다',
-    story: '옷쿼리에서 Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류하게 했습니다. 확인이 필요한 건은 자동으로 넘기지 않고, 운영자가 아침에 한 번 보고 판단하게 모았습니다.',
-    proof: { value: '09:20', label: '매일 한 번 보는 운영 요약' },
-    links: [
-      { label: '옷쿼리 집계 보류', href: 'projects/clothes-query/#contribution-2' },
-      { label: 'Re:봄 하루 요약', href: 'projects/rebom/#contribution-4' },
-    ],
-  },
-];
-
 /** 함께 일한 동료의 평가 (최종 프로젝트 동료 평가, 원문 그대로) */
 export const peerReview = {
   quote: '팀원 간 소통이 원활하게 잘 되도록 노력하고, 설계 단계에서부터 많은 고민을 하는 모습이 좋았습니다.',
   source: '최종 프로젝트 동료 평가',
 };
 
-/** 데이터 엔지니어 역량 — 각 역량을 직접 보여준 프로젝트만 표시 (팀원 담당 부분은 제외) */
-export const projectsShort = ['Re:봄', '옷쿼리', 'Pandok', '재깍오픈'] as const;
-export const competencies = [
+/** 강점 한 줄 — 채용 공고 요구사항 섹션 맨 위에 */
+export const strength = {
+  title: '파이프라인이 "성공"한 뒤에, 데이터가 "맞는지"까지 확인하는 장치를 만듭니다.',
+  body: '변경 감지 · 데이터 계약 · 집계 보류 · 하루 요약처럼, 틀린 데이터가 조용히 다음 단계로 넘어가지 않게 하는 일이 제가 가장 잘하는 일입니다. 이 장치를 Python · SQL로 쓰고, Airflow로 매일 돌리고, AWS 위에서 운영했습니다.',
+  core: ['Python', 'SQL', 'Airflow', 'PySpark', 'AWS'],
+};
+
+/**
+ * 채용 공고에서 반복해서 나온 요구사항 → 제가 낸 결과
+ * (2026년 국내 데이터 엔지니어 공고 분석: 신입 공채와 경력 공고의 자격요건 · 우대사항 공통 항목)
+ * level: '필수' = 대부분 공고의 자격요건, '우대' = 우대사항이나 주요 업무로 자주 등장
+ */
+export const jdFit = [
   {
-    name: '증분 수집 · 변경 감지',
-    can: '바뀐 데이터만 골라 처리하고, 사라진 데이터와 늦게 온 데이터까지 다룹니다.',
-    evidence: 'API 총건수 대조 · 사라진 공고 재조회 후 보류 · 늦게 도착한 종료 이벤트로 Run 재복원',
-    tools: 'Python, SHA-256, Kinesis, Iceberg',
-    in: ['Re:봄', 'Pandok'],
+    req: '배치 파이프라인 설계 · 운영',
+    detail: 'Python · SQL로 수집 · 정제 · 적재',
+    level: '필수',
+    value: '4.2%',
+    result: '하루 18,344건 중 내용이 바뀐 777건만 처리',
+    how: '공공 API의 수정일을 믿지 않고 내용과 사진을 SHA-256 해시로 비교하는 증분 수집을 작성했습니다. Bronze는 실행마다 새 경로에 쌓아 언제든 다시 처리할 수 있습니다.',
+    project: { label: 'Re:봄', href: 'projects/rebom/#contribution-1' },
+    code: [
+      { label: '증분 수집', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/ingestion/rescue_incremental.py' },
+      { label: 'Silver 금액 검사 SQL', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/pipelines/silver/order_amount_checks.sql' },
+    ],
   },
   {
-    name: '데이터 품질 · 계약',
-    can: '필드의 뜻과 검사 규칙을 먼저 합의하고, 어긋나면 다음 단계로 넘기지 않습니다.',
-    evidence: 'data_contract 문서 · format_rules.yaml · 결제 지문 · Gateway와 Lambda의 이중 계약 검증',
-    tools: 'YAML 규칙, 건수 · 합계 대조',
-    in: ['Re:봄', '옷쿼리', 'Pandok'],
+    req: '워크플로 오케스트레이션',
+    detail: 'Airflow DAG 작성 · 재처리',
+    level: '필수',
+    value: '3개',
+    result: '직접 · 공동 작성한 Airflow DAG (수집 · 하루 요약 · Silver→Gold)',
+    how: '퍼널 집계는 날짜별 백필과 증분 처리를 나누고, 검증을 통과해야 다음 단계가 실행되게 연결했습니다. "작업 성공"과 "데이터가 맞다"를 구분해, 결과가 공개되기 전에는 완료로 보지 않습니다.',
+    project: { label: '옷쿼리', href: 'projects/clothes-query/#contribution-3' },
+    code: [
+      { label: 'Silver→Gold A DAG', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/infra/platform/airflow/dags/silver_gold_a.py' },
+      { label: '하루 요약 DAG', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/dags/daily_alert.py' },
+    ],
   },
   {
-    name: '레이어 설계 · 지표 모델링',
-    can: '원본 보존부터 분석용 테이블까지 계층을 나누고, 질문을 계산 가능한 지표로 바꿉니다.',
-    evidence: '실행별 Bronze manifest · Silver 검사 · 분석용 Gold A · Run · 진행 · 아이템 · 선택 관점의 Gold',
-    tools: 'Spark, Iceberg, Athena, Snowflake',
-    in: ['Re:봄', '옷쿼리', 'Pandok'],
+    req: '분산 처리',
+    detail: 'Spark 배치',
+    level: '필수 · 우대',
+    value: '6종',
+    result: 'Spark 진입점 하나로 묶은 Silver · Gold 테이블',
+    how: '거래 · 리뷰 · 클릭 Silver와 판매 · 리뷰 · 퍼널 Gold를 PySpark 배치 하나로 묶고, 입력을 고정해 같은 실행을 다시 돌릴 수 있게 했습니다. 리뷰 Gold는 완료된 Silver를 재사용해 재처리 범위를 줄였습니다.',
+    project: { label: '옷쿼리', href: 'projects/clothes-query/#contribution-3' },
+    code: [
+      { label: 'Spark 배치 진입점', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/pipelines/spark_batch.py' },
+      { label: 'Gold A', href: 'https://github.com/josiah113366-sketch/clothes-query/tree/main/pipelines/gold_a' },
+    ],
   },
   {
-    name: '오케스트레이션 · 재처리',
-    can: '업무 단위로 작업을 나누고, 백필과 증분을 같은 코드로 다시 돌릴 수 있게 만듭니다.',
-    evidence: '수집 · 하루 요약 DAG · 퍼널 백필 / 증분 분리 · Iceberg 기반 Run 재처리',
-    tools: 'Airflow on AWS EKS',
-    in: ['Re:봄', '옷쿼리', 'Pandok'],
+    req: '데이터 품질 검증 · 모니터링',
+    detail: '이상 감지 · 알림',
+    level: '우대',
+    value: '76.7%',
+    result: '수정일로는 놓쳤을 사진 변경을 해시로 잡아냄',
+    how: '검사 규칙을 YAML 하나로 모아 두 팀이 같은 기준을 쓰게 했고, Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류합니다. 실패마다 오던 알림은 평일 09:20 Slack 하루 요약 하나로 바꿨습니다.',
+    project: { label: 'Re:봄 · 옷쿼리', href: 'projects/rebom/#contribution-4' },
+    code: [
+      { label: '검사 규칙 format_rules.yaml', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/docs/contracts/format_rules.yaml' },
+      { label: 'Slack 하루 요약', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/common/daily_summary.py' },
+    ],
   },
   {
-    name: '운영 · 관측 · 비용',
-    can: '운영자가 아침에 한 번 보고 판단할 수 있게 상태와 비용을 모읍니다.',
-    evidence: '레이어별 확인 항목과 이상 건수 요약 · API 키 사용률 경고 · 스트리밍은 테스트 시간에만 가동',
-    tools: 'Slack Block Kit, Airflow',
-    in: ['Re:봄', '옷쿼리', 'Pandok'],
+    req: '데이터 모델링 · 지표 정의',
+    detail: '레이어 설계 · 분석 테이블',
+    level: '필수',
+    value: '3개',
+    result: '게임 개발자의 모호한 질문을 계산 가능한 Gold 지표로',
+    how: '"더 좋은 선택"을 선택 이후의 킬 수와 생존 시간으로 함께 정의하고, 계산 기준을 Gold에 고정했습니다. 같은 Gold를 Snowflake와 Athena에서 조회해 행 수와 핵심 합계를 대조했습니다.',
+    project: { label: 'Pandok', href: 'projects/pandok/#contribution-1' },
+    code: [
+      { label: '옷쿼리 Gold 테이블 정의', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/pipelines/gold_a/tables.sql' },
+    ],
   },
   {
-    name: '이벤트 기반 처리',
-    can: '이벤트 순서가 뒤섞이거나 중복돼도 결과가 틀리지 않게 처리합니다.',
-    evidence: '주문 이벤트로 재고 차감 · 도착 순서가 아닌 게임 순서로 이벤트 재정렬',
-    tools: 'Kinesis, API Gateway, Lambda, AWS EKS',
-    in: ['Pandok', '재깍오픈'],
+    req: '클라우드',
+    detail: 'AWS 기반 수집 · 저장',
+    level: '우대',
+    value: '1인',
+    result: 'API Gateway → Lambda → Kinesis → S3 · Iceberg 수집 경로를 혼자 구성',
+    how: '개인정보는 Gateway에서 지우고 Lambda에서 계약을 한 번 더 검증했습니다. 스트리밍은 테스트 시간에만 켜서 비용을 줄였습니다. 팀 프로젝트에서는 AWS EKS 위 Airflow로 파이프라인을 운영했습니다.',
+    project: { label: 'Pandok', href: 'projects/pandok/#contribution-2' },
+    code: [],
   },
   {
-    name: 'AI 데이터 · MLOps 기초',
-    can: '모델 결과에 설정 · 입력 · 비용 기록을 붙여 같은 입력이면 같은 결과를 재현합니다.',
-    evidence: '설정 · 입력 해시 버전 레지스트리 · 활성 버전만 서비스 반영 · 호출별 토큰 · 비용 기록',
-    tools: 'Gemini Embedding, OpenRouter, pgvector',
-    in: ['Re:봄'],
+    req: '협업 · 요구사항 정리',
+    detail: '데이터 사용자와 기준 합의',
+    level: '필수',
+    value: '24회',
+    result: '수집 코드보다 먼저 쓴 데이터 계약 문서의 본인 커밋',
+    how: '정제 담당 팀원이 같은 필드를 같은 뜻으로 읽도록 계약 초안을 먼저 올리고, 리뷰 의견을 받아 종료 판정 조건을 보강했습니다.',
+    project: { label: 'Re:봄', href: 'projects/rebom/#contribution-2' },
+    code: [
+      { label: '데이터 계약 문서', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/docs/data_contract.md' },
+    ],
   },
+];
+
+/** 기술 스택 — 깊이별. "어디에 써서 무엇을 냈나"를 함께 */
+export const stackDepth = [
+  {
+    tier: '직접 설계 · 작성',
+    note: '코드를 제가 썼고, 왜 그렇게 했는지 설명할 수 있는 것',
+    items: [
+      { name: 'Python', use: '증분 수집 · 변경 감지 · 하루 요약 · 결제 지문, pytest 테스트를 기능과 함께 작성' },
+      { name: 'SQL', use: 'Silver 금액 검사 · Gold 테이블 정의, Snowflake · Athena 결과 대조 (SQLD)' },
+      { name: 'Airflow', use: '수집 · 하루 요약 · Silver→Gold DAG, 백필과 증분 분리' },
+      { name: 'PySpark', use: 'Silver · Gold 배치 진입점, 입력 고정과 Silver 재사용' },
+      { name: 'AWS 서버리스', use: 'API Gateway · Lambda · Kinesis · S3로 이벤트 수집 경로 구성' },
+    ],
+  },
+  {
+    tier: '프로젝트에서 사용',
+    note: '설계에 맞게 골라 썼지만 깊은 튜닝 경험은 아직 적은 것',
+    items: [
+      { name: 'Iceberg · Athena', use: '재처리된 최신 상태를 테이블 단위로 관리, 실행 ID 기준 결과 공개' },
+      { name: 'Snowflake', use: 'Pandok 주 분석 엔진, Gold 지표 계산' },
+      { name: 'PostgreSQL · pgvector', use: 'Re:봄 서비스 DB, 활성 버전의 임베딩만 반영' },
+      { name: 'Slack Block Kit · Streamlit', use: '운영 요약과 분석 화면' },
+    ],
+  },
+  {
+    tier: '팀 인프라 위에서 운영',
+    note: '팀원이 구축한 환경에서 제 파이프라인을 돌린 것',
+    items: [
+      { name: 'AWS EKS · Terraform', use: 'Airflow와 Spark 작업 실행 환경' },
+      { name: 'Kafka · Debezium CDC', use: '옷쿼리 원본 수집 경로. 저는 그 다음 Silver부터 담당' },
+    ],
+  },
+];
+
+/** 아직 부족한 것 — 다음에 채울 것 */
+export const gaps = [
+  'Spark 대용량 튜닝(파티션 · 셔플)은 아직 실제 규모에서 해보지 못했습니다.',
+  'dbt처럼 SQL 모델을 테스트 · 문서화하는 도구와 MLflow 실험 추적을 다음에 익히려 합니다.',
 ];
 
 /** DE → MLOps 방향 */

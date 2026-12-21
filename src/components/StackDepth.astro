@@ -1,0 +1,17 @@
+---
+import { stackDepth, gaps } from '../data/profile';
+---
+<div class="stack">
+  {stackDepth.map((t, i) => (
+    <div class={`stack-tier t${i}`}>
+      <div class="stack-head"><h3>{t.tier}</h3><span>{t.note}</span></div>
+      <ul>
+        {t.items.map((it) => <li><b>{it.name}</b><span>{it.use}</span></li>)}
+      </ul>
+    </div>
+  ))}
+  <div class="stack-tier gap">
+    <div class="stack-head"><h3>아직 부족한 것</h3><span>다음에 채울 것</span></div>
+    <ul class="gap-list">{gaps.map((g) => <li>{g}</li>)}</ul>
+  </div>
+</div>

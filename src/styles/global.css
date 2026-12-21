@@ -217,51 +217,64 @@ footer.site { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
 /* ---------- 소개 · 성향 ---------- */
 .about { max-width: 760px; }
 .about p { font-size: 17px; color: var(--ink-2); margin-bottom: 10px; }
-.traits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.trait { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: #fff; display: flex; flex-direction: column; break-inside: avoid; }
-.trait-num { font-size: 12px; font-weight: 800; color: var(--mine); letter-spacing: 0.08em; }
-.trait h3 { font-size: 19px; font-weight: 800; margin: 6px 0 10px; }
-.trait-story { color: var(--ink-2); font-size: 14.5px; flex: 1; }
-.trait-proof { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; display: flex; align-items: baseline; gap: 10px; }
-.trait-proof b { font-size: 24px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-.trait-proof span { font-size: 13px; color: var(--muted); }
-.trait-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: 10px; }
+/* ---------- 강점 · 공고 요구사항 → 결과 ---------- */
+.strength { border: 1.5px solid var(--ink); border-radius: 14px; padding: 22px 24px; margin-bottom: 22px; break-inside: avoid; }
+.strength-label { font-size: 12px; font-weight: 800; color: var(--mine); letter-spacing: 0.08em; }
+.strength-title { font-size: 21px; font-weight: 800; margin: 6px 0 8px; letter-spacing: -0.01em; }
+.strength-body { color: var(--ink-2); font-size: 15px; margin: 0; max-width: 820px; }
+.fit { border-top: 2px solid var(--ink); }
+.fit-row { display: grid; grid-template-columns: 210px 1fr; gap: 0 24px; padding: 18px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.fit-req h3 { font-size: 17px; font-weight: 800; margin: 6px 0 2px; }
+.fit-detail { font-size: 13px; color: var(--muted); }
+.lv { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
+.lv.must { background: var(--ink); color: #fff; }
+.lv.pref { background: var(--bg-soft); color: var(--ink-2); border: 1px solid var(--line-2); }
+.fit-value { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.fit-value b { font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.fit-value span { font-weight: 700; font-size: 15.5px; }
+.fit-how { color: var(--ink-2); font-size: 14.5px; margin: 6px 0 8px; }
+.fit-ev { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; }
+.fit-ev a.code::before { content: '</> '; color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
+.fit-proj { font-weight: 700; color: var(--ink-2); }
+.fit-src { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 
-/* ---------- 역량 지도 ---------- */
-.comp-wrap { overflow-x: auto; }
-.comp { width: 100%; border-collapse: collapse; font-size: 14px; }
-.comp th { font-size: 12px; color: var(--muted); font-weight: 700; text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--ink); }
-.comp td { padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.comp tr { break-inside: avoid; }
-.comp .c-name { width: 190px; }
-.comp .c-name b { display: block; font-size: 15px; }
-.comp .c-tools { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.comp .c-can div:first-child { color: var(--ink); }
-.comp .c-ev { color: var(--muted); font-size: 13px; margin-top: 4px; }
-.comp .c-p { width: 64px; text-align: center; white-space: nowrap; }
-.comp th.c-p { text-align: center; }
-.comp .dot { color: var(--mine); font-size: 16px; }
-.comp .nodot { color: var(--line-2); }
-.comp-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+/* ---------- 기술 스택 깊이 ---------- */
+.stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stack-tier { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; break-inside: avoid; }
+.stack-tier.t0 { grid-column: 1 / -1; border-color: var(--mine); background: var(--mine-soft); }
+.stack-tier.gap { background: var(--bg-soft); }
+.stack-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.stack-head h3 { font-size: 16px; font-weight: 800; margin: 0; }
+.stack-head span { font-size: 12.5px; color: var(--muted); }
+.stack ul { list-style: none; margin: 0; padding: 0; }
+.stack li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.stack li:first-child { border-top: 0; }
+.stack li span { color: var(--ink-2); }
+.stack .gap-list li { display: list-item; list-style: disc; margin-left: 18px; border: 0; color: var(--ink-2); padding: 3px 0; }
 
 @media (max-width: 760px) {
-  .traits { grid-template-columns: 1fr; }
-  .comp .c-name { width: 130px; }
+  .fit-row { grid-template-columns: 1fr; gap: 8px; }
+  .stack { grid-template-columns: 1fr; }
+  .stack li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media print {
   .about p { font-size: 10pt; margin-bottom: 2mm; }
-  .traits { gap: 3mm; }
-  .trait { padding: 3.5mm; }
-  .trait h3 { font-size: 11pt; margin: 1mm 0 2mm; }
-  .trait-story { font-size: 9pt; }
-  .trait-proof b { font-size: 13pt; }
-  .trait-proof span { font-size: 8pt; }
-  .comp { font-size: 8.8pt; }
-  .comp th, .comp td { padding: 1.8mm 1.8mm; }
-  .comp .c-name { width: 34mm; }
-  .comp .c-name b { font-size: 9.5pt; }
-  .comp .c-tools, .comp .c-ev { font-size: 8pt; }
-  .comp .c-p { width: 13mm; }
+  .strength { padding: 3.5mm 4.5mm; margin-bottom: 3mm; }
+  .strength-title { font-size: 12pt; margin: 1mm 0 1.5mm; }
+  .strength-body { font-size: 9.4pt; }
+  .fit-row { grid-template-columns: 38mm 1fr; gap: 0 5mm; padding: 2.6mm 0; }
+  .fit-req h3 { font-size: 10.5pt; margin: 1mm 0 0; }
+  .fit-detail { font-size: 8pt; }
+  .lv { font-size: 7pt; }
+  .fit-value b { font-size: 15pt; }
+  .fit-value span { font-size: 9.6pt; }
+  .fit-how { font-size: 9pt; margin: 1mm 0 1.2mm; line-height: 1.5; }
+  .fit-ev { font-size: 8.4pt; }
+  .stack { gap: 3mm; }
+  .stack-tier { padding: 3mm 4mm; }
+  .stack-head h3 { font-size: 10.5pt; }
+  .stack-head span { font-size: 8pt; }
+  .stack li { grid-template-columns: 34mm 1fr; font-size: 9pt; padding: 1.2mm 0; }
 }
 .pcard .shows { margin: 12px 0 0; padding: 10px 14px; background: var(--mine-soft); border-radius: 8px; font-weight: 600; color: var(--ink); font-size: 15px; }
 .pcard .shows span { display: block; font-size: 11.5px; font-weight: 800; color: var(--mine); letter-spacing: 0.04em; margin-bottom: 2px; }
