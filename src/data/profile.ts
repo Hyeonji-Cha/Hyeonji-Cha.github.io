@@ -98,7 +98,7 @@ export const jdFit = [
     level: '우대',
     value: '76.7%',
     result: '수정일로는 놓쳤을 사진 변경을 해시로 잡아냄',
-    how: '검사 규칙을 YAML 하나로 모아 두 팀이 같은 기준을 쓰게 했고, Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류합니다. 실패마다 오던 알림은 평일 09:20 Slack 하루 요약 하나로 바꿨습니다.',
+    how: '검사 규칙을 YAML 하나로 모아 분석과 관제가 같은 기준을 쓰게 했고, Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류합니다. 실패마다 오던 알림은 평일 09:20 Slack 하루 요약 하나로 바꿨습니다.',
     project: { label: 'Re:봄 · 옷쿼리', href: 'projects/rebom/#contribution-4' },
     code: [
       { label: '검사 규칙 format_rules.yaml', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/docs/contracts/format_rules.yaml' },
@@ -184,7 +184,7 @@ export const gaps = [
 export const mlops = {
   done: [
     'Gold 버전 레지스트리: 모델·프롬프트 설정을 해시로 묶어 결과 버전을 구분하고, 서비스 DB에는 활성 버전만 반영',
-    '모델 호출마다 모델 · 토큰 · 비용을 기록하고, API 키 사용률 90% 경고를 하루 요약에 포함',
+    '모델 API 키 사용률 90% 이상 경고를 하루 요약에 포함해 비용 한도를 운영 지표로 관리',
     'Silver 발행본(publish_id)을 고정해 Gold 임베딩 입력으로 연결 — 같은 입력이면 같은 결과를 재현',
   ],
   next: [
@@ -214,12 +214,12 @@ export const beforeAfter = [
   {
     area: '재현성',
     before: 'RUN_ID로 실행 결과를 나눠 저장',
-    after: 'config_hash · input_hash · publish_id로 모델 결과까지 버전을 붙이고, 검증된 버전만 서비스에 반영',
+    after: 'config_hash · publish_id로 모델 결과까지 버전을 붙이고, 활성 버전만 서비스에 반영',
   },
   {
     area: '규모 · 환경',
     before: 'Kafka · Spark · DuckDB를 로컬에서 실행',
-    after: 'Spark · Kafka CDC · Iceberg · Athena · Airflow를 AWS EKS 위에서 운영',
+    after: 'Spark · Iceberg · Athena · Airflow 파이프라인을 팀의 AWS EKS 환경에서 운영',
   },
   {
     area: '협업',
