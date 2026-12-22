@@ -18,7 +18,7 @@ export const profile = {
 /** 상단 핵심 수치 3개 — 프로젝트 셋에서 하나씩 */
 export const headlineMetrics = [
   { value: '최우수상', label: '최종 프로젝트 Re:봄', note: 'SK planet AI 데이터 엔지니어 과정 기업 매칭 발표회' },
-  { value: '4.2%', label: '바뀐 데이터만 골라 처리', note: 'Re:봄 · 하루 18,344건 중 내용이 바뀐 777건' },
+  { value: '457건', label: 'API가 오류 없이 빠뜨린 공고를 찾아냄', note: 'Re:봄 · 범위 함정 2가지를 확인하고 구간을 나눠 수집' },
   { value: '1인', label: '외부 고객과 지표 정의부터 분석까지', note: 'Pandok · 실제 Steam 게임 개발자와 협업' },
 ];
 
@@ -57,9 +57,9 @@ export const jdFit = [
     req: '배치 파이프라인 설계 · 운영',
     detail: 'Python · SQL로 수집 · 정제 · 적재',
     level: '필수',
-    value: '4.2%',
-    result: '하루 18,344건 중 내용이 바뀐 777건만 처리',
-    how: '공공 API의 수정일을 믿지 않고 내용과 사진을 SHA-256 해시로 비교하는 증분 수집을 작성했습니다. Bronze는 실행마다 새 경로에 쌓아 언제든 다시 처리할 수 있습니다.',
+    value: '457건',
+    result: 'API가 오류 없이 빠뜨리던 보호중 공고를 찾아 수집에 포함',
+    how: '공공 API를 매일 03:00 수집하는 Bronze를 작성했습니다. 범위를 안 보내면 1개월치만, 3년을 넘기면 오류 없이 0건이 온다는 것을 확인해 구간을 나눴습니다. Bronze는 실행마다 새 경로에 쌓아 언제든 다시 처리할 수 있습니다.',
     project: { label: 'Re:봄', href: 'projects/rebom/#contribution-1' },
     code: [
       { label: '증분 수집', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/ingestion/rescue_incremental.py' },
@@ -96,12 +96,12 @@ export const jdFit = [
     req: '데이터 품질 검증 · 모니터링',
     detail: '이상 감지 · 알림',
     level: '우대',
-    value: '76.7%',
-    result: '수정일로는 놓쳤을 사진 변경을 해시로 잡아냄',
-    how: '검사 규칙을 YAML 하나로 모아 분석과 관제가 같은 기준을 쓰게 했고, Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류합니다. 실패마다 오던 알림은 평일 09:20 Slack 하루 요약 하나로 바꿨습니다.',
-    project: { label: 'Re:봄 · 옷쿼리', href: 'projects/rebom/#contribution-4' },
+    value: '1건',
+    result: '잘못 종료될 뻔한 공고를 확정 전 재조회로 보류',
+    how: '사라진 공고는 바로 종료하지 않고 공고 번호로 다시 확인합니다. Silver 금액이 맞지 않으면 그 범위의 Gold 집계를 보류하고, 실패마다 오던 알림은 평일 09:20 Slack 하루 요약 하나로 바꿨습니다.',
+    project: { label: 'Re:봄 · 옷쿼리', href: 'projects/rebom/#contribution-3' },
     code: [
-      { label: '검사 규칙 format_rules.yaml', href: 'https://github.com/josiah113366-sketch/clothes-query/blob/main/docs/contracts/format_rules.yaml' },
+      { label: '사라짐 · 복귀 이벤트', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/storage/silver/generate_ingest_events.py' },
       { label: 'Slack 하루 요약', href: 'https://github.com/lemin37-dev/re-bom/blob/develop/src/rebom/common/daily_summary.py' },
     ],
   },
@@ -147,7 +147,7 @@ export const stackDepth = [
     tier: '직접 설계 · 작성',
     note: '코드를 제가 썼고, 왜 그렇게 했는지 설명할 수 있는 것',
     items: [
-      { name: 'Python', use: '증분 수집 · 변경 감지 · 하루 요약 · 결제 지문, pytest 테스트를 기능과 함께 작성' },
+      { name: 'Python', use: '증분 수집 · 사라짐 · 복귀 이벤트 · 사진 칸별 버전 · 하루 요약 · 결제 지문, pytest 테스트를 기능과 함께 작성' },
       { name: 'SQL', use: 'Silver 금액 검사 · Gold 테이블 정의, Snowflake · Athena 결과 대조 (SQLD)' },
       { name: 'Airflow', use: '수집 · 하루 요약 · Silver→Gold DAG, 백필과 증분 분리' },
       { name: 'PySpark', use: 'Silver · Gold 배치 진입점, 입력 고정과 Silver 재사용' },
@@ -204,7 +204,7 @@ export const beforeAfter = [
   {
     area: '수집',
     before: '뉴스 API를 Airflow로 반복 수집하는 배치 ETL',
-    after: '공공 API의 수정일을 의심해 내용 해시로 증분 수집, API가 알려주지 않는 누락 공고까지 감지해 보류',
+    after: '공공 API가 오류 없이 빠뜨리는 조건 2가지를 찾아 구간을 나눠 수집하고, 사라진 공고는 재조회한 뒤 확정하거나 보류',
   },
   {
     area: '실패 감지 · 운영',
